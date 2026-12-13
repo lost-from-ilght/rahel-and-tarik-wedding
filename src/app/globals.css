@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #FAF7F2;
+  --bg-surface: #F2ECE1;
+  --text-primary: #1C1917;
+  --text-muted: #6B6257;
+  --accent: #B88924;
+  --accent-soft: rgba(184, 137, 36, 0.25);
+  --tibeb-border: rgba(184, 137, 36, 0.25);
+  --terracotta: #8D493A;
+  --emerald: #2D5A43;
+}
+
+.dark {
+  --bg-primary: #0C0B09;
+  --bg-surface: #161411;
+  --text-primary: #F5F0E6;
+  --text-muted: #9C9283;
+  --accent: #E0B44C;
+  --accent-soft: rgba(224, 180, 76, 0.22);
+  --tibeb-border: rgba(224, 180, 76, 0.22);
+  --terracotta: #B66756;
+  --emerald: #447E60;
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-surface: var(--bg-surface);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-tibeb-border: var(--tibeb-border);
+  --color-terracotta: var(--terracotta);
+  --color-emerald: var(--emerald);
+
+  --font-ethiopic: var(--font-ethiopic), "Noto Serif Ethiopic", serif;
+  --font-editorial: var(--font-editorial), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle raw woven Shemma cotton / linen grain overlay */
+.linen-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.035;
+}
+
+.dark .linen-grain {
+  opacity: 0.045;
+}
+
+/* Subtle ambient light-leak shimmer */
+@keyframes lightLeak {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+}
+
+.animate-light-leak {
+  animation: lightLeak 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-light-leak {
+    animation: none;
+  }
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+}
