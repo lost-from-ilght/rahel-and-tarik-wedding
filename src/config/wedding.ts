@@ -106,8 +106,7 @@ export const weddingConfig: WeddingConfig = {
     amharicLines: [
       "«ሁለቱም አንድ ሥጋ ይሆናሉ»",
       "በሚመጣው የሰርጋችን ቀን በደስታችን",
-      "ተካፋይ እንድትሆኑ በአክብሮት እንጋብዛለን፤",
-      "ፍቅራችንም በጸጋና በሰላም ይባረክ።",
+      "ተካፋይ እንድትሆኑ በአክብሮት እንጋብዛለን።"
     ],
     attribution: "እንኳን በሰላም አደረሰን • በፍቅርና በናፍቆት",
   },
@@ -155,6 +154,16 @@ export const weddingConfig: WeddingConfig = {
         layout: "cinema",
         aspect: "aspect-[4/5]",
         objectPosition: "50% 22%",
+      },
+      {
+        id: "moment-bride-gown-back",
+        src: "/images/bride-gown-back.jpg",
+        alt: "ራሄል በነጭ የሰርግ ቀሚስ",
+        amharicCaption: "የሙሽራዋ ውበት",
+        location: "የሙሽራዋ ፎቶ",
+        layout: "cinema",
+        aspect: "aspect-[4/5]",
+        objectPosition: "50% 18%",
       },
       {
         id: "moment-outro-kiss",
