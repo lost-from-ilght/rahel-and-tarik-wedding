@@ -5,22 +5,17 @@ import { weddingConfig } from "@/config/wedding";
 import { CurtainReveal, LineReveal } from "@/components/MotionPrimitives";
 
 export function CoupleSection() {
-  const { profiles } = weddingConfig.couple;
+  const { profiles, sectionTitleAmharic } = weddingConfig.couple;
 
   return (
     <section
-      aria-label="The Couple"
+      aria-label={sectionTitleAmharic}
       className="px-5 py-14 sm:px-8 sm:py-16"
     >
       <div className="mb-10 text-center">
         <LineReveal>
-          <p className="font-ethiopic text-xs tracking-[0.2em] text-[var(--accent)]">
-            ሙሽሪት እና ሙሽራው
-          </p>
-        </LineReveal>
-        <LineReveal delay={0.08} className="mt-1">
-          <h2 className="font-editorial text-3xl font-normal tracking-wide text-[var(--text-primary)] sm:text-4xl">
-            The Couple
+          <h2 className="font-ethiopic text-2xl font-semibold tracking-wide text-[var(--text-primary)] sm:text-3xl">
+            {sectionTitleAmharic}
           </h2>
         </LineReveal>
       </div>
@@ -28,7 +23,7 @@ export function CoupleSection() {
       <div className="space-y-10">
         {profiles.map((person, index) => (
           <article
-            key={person.nameEnglish}
+            key={person.nameAmharic}
             className="overflow-hidden rounded-2xl border border-[var(--tibeb-border)] bg-[var(--bg-surface)]/75 transition-colors duration-500"
           >
             <CurtainReveal delay={index * 0.1}>
@@ -48,32 +43,16 @@ export function CoupleSection() {
               </div>
             </CurtainReveal>
 
-            <div className="px-6 py-7 sm:px-8">
-              <div className="flex items-baseline justify-between gap-3 border-b border-[var(--tibeb-border)] pb-3">
-                <span className="font-ethiopic text-xs tracking-[0.16em] text-[var(--accent)]">
-                  {person.roleAmharic}
-                </span>
-                <span className="font-sans text-[10px] font-medium tracking-[0.22em] text-[var(--text-muted)] uppercase">
-                  {person.roleEnglish}
-                </span>
-              </div>
+            <div className="px-6 py-7 text-center sm:px-8">
+              <span className="font-ethiopic text-xs tracking-[0.18em] text-[var(--accent)]">
+                {person.roleAmharic}
+              </span>
 
-              <LineReveal className="mt-4">
-                <h3 className="font-ethiopic text-2xl font-semibold text-[var(--text-primary)]">
+              <LineReveal className="mt-2">
+                <h3 className="font-ethiopic text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
                   {person.nameAmharic}
                 </h3>
               </LineReveal>
-              <LineReveal delay={0.08}>
-                <p className="font-editorial text-xl italic text-[var(--accent)]">
-                  {person.nameEnglish}
-                </p>
-              </LineReveal>
-
-              {person.bio && (
-                <p className="mt-4 font-sans text-sm leading-relaxed text-[var(--text-muted)]">
-                  {person.bio}
-                </p>
-              )}
             </div>
           </article>
         ))}

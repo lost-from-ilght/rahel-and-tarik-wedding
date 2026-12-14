@@ -20,7 +20,7 @@ export function ThemeToggle() {
     <motion.button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? "Switch to Shemma Ivory light mode" : "Switch to Obsidian & Gold dark mode"}
+      aria-label={isDark ? "ወደ ብርሃን ገጽታ ቀይር" : "ወደ ጨለማ ገጽታ ቀይር"}
       whileTap={{ scale: 0.92 }}
       className="fixed top-4 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--tibeb-border)] bg-[var(--bg-primary)]/75 text-[var(--accent)] shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-md transition-colors duration-300 hover:border-[var(--accent)] md:top-6 md:right-6"
     >

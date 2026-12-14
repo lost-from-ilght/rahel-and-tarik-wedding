@@ -31,11 +31,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: `${weddingConfig.couple.englishTitle} — ${weddingConfig.couple.amharicTitle}`,
-  description: `${weddingConfig.hero.subtitle} • ${weddingConfig.details.gregorianDate}`,
+  title: `${weddingConfig.couple.amharicTitle} — ${weddingConfig.details.headingAmharic}`,
+  description: `${weddingConfig.hero.eyebrowAmharic} • ${weddingConfig.details.ethiopianDate}`,
   openGraph: {
-    title: `${weddingConfig.couple.englishTitle} — ${weddingConfig.couple.amharicTitle}`,
-    description: `${weddingConfig.hero.subtitle} • ${weddingConfig.details.gregorianDate}`,
+    title: `${weddingConfig.couple.amharicTitle} — ${weddingConfig.details.headingAmharic}`,
+    description: `${weddingConfig.hero.eyebrowAmharic} • ${weddingConfig.details.ethiopianDate}`,
     images: [weddingConfig.hero.image],
   },
 };
@@ -56,7 +56,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="am"
       suppressHydrationWarning
       className={`${notoSerifEthiopic.variable} ${cormorantGaramond.variable} ${plusJakartaSans.variable}`}
     >

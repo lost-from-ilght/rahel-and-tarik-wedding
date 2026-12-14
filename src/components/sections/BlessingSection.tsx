@@ -15,13 +15,11 @@ function IlluminatedLine({
   index,
   total,
   progress,
-  isAmharic,
 }: {
   text: string;
   index: number;
   total: number;
   progress: ReturnType<typeof useScroll>["scrollYProgress"];
-  isAmharic: boolean;
 }) {
   const prefersReducedMotion = useReducedMotion();
   const start = (index / total) * 0.45 + 0.08;
@@ -37,11 +35,7 @@ function IlluminatedLine({
   return (
     <motion.p
       style={prefersReducedMotion ? undefined : { opacity, filter }}
-      className={
-        isAmharic
-          ? "font-ethiopic text-xl leading-[1.75] font-normal text-[var(--text-primary)] sm:text-2xl"
-          : "font-editorial text-lg leading-relaxed italic text-[var(--text-muted)] sm:text-xl"
-      }
+      className="font-ethiopic text-xl leading-[1.8] font-normal text-[var(--text-primary)] sm:text-2xl"
     >
       {text}
     </motion.p>
@@ -60,15 +54,12 @@ export function BlessingSection() {
   return (
     <section
       ref={containerRef}
-      aria-label="Amharic Blessing and Welcome"
+      aria-label="በረከት"
       className="relative px-6 py-20 text-center sm:px-8 sm:py-24"
     >
       <div className="mb-8 flex flex-col items-center gap-1">
-        <span className="font-ethiopic text-xs tracking-[0.2em] text-[var(--accent)]">
+        <span className="font-ethiopic text-sm tracking-[0.2em] text-[var(--accent)]">
           {blessing.sectionLabelAmharic}
-        </span>
-        <span className="font-sans text-[10px] font-medium tracking-[0.26em] text-[var(--text-muted)] uppercase">
-          {blessing.sectionLabelEnglish}
         </span>
       </div>
 
@@ -82,25 +73,11 @@ export function BlessingSection() {
             index={i}
             total={blessing.amharicLines.length}
             progress={scrollYProgress}
-            isAmharic
           />
         ))}
       </div>
 
-      <div className="mx-auto max-w-md space-y-2">
-        {blessing.englishLines.map((line, i) => (
-          <IlluminatedLine
-            key={line}
-            text={line}
-            index={i}
-            total={blessing.englishLines.length}
-            progress={scrollYProgress}
-            isAmharic={false}
-          />
-        ))}
-      </div>
-
-      <p className="mt-8 font-ethiopic text-[11px] tracking-[0.18em] text-[var(--accent)]">
+      <p className="mt-8 font-ethiopic text-xs tracking-[0.16em] text-[var(--accent)]">
         {blessing.attribution}
       </p>
 

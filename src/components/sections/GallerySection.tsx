@@ -69,9 +69,6 @@ function GalleryCard({
           <p className="font-ethiopic text-xs text-[#E0B44C] sm:text-sm">
             {item.amharicCaption}
           </p>
-          <p className="font-editorial text-sm italic text-[#FAF7F2]/95 sm:text-base">
-            {item.englishCaption}
-          </p>
         </div>
       </motion.div>
     </motion.button>
@@ -146,20 +143,20 @@ export function GallerySection() {
   }, [activeItem, gallery.items, selectedIndex]);
 
   return (
-    <section aria-label="Curated Photo Gallery" className="px-5 py-16 sm:px-8">
+    <section aria-label={gallery.headingAmharic} className="px-5 py-16 sm:px-8">
       <div className="mb-12 text-center">
         <LineReveal>
           <p className="font-ethiopic text-xs tracking-[0.2em] text-[var(--accent)]">
-            {gallery.sectionLabelAmharic} • {gallery.headingAmharic}
+            {gallery.sectionLabelAmharic}
           </p>
         </LineReveal>
-        <LineReveal delay={0.08} className="mt-1">
-          <h2 className="font-editorial text-3xl font-normal tracking-wide text-[var(--text-primary)] sm:text-4xl">
-            {gallery.headingEnglish}
+        <LineReveal delay={0.08} className="mt-1.5">
+          <h2 className="font-ethiopic text-2xl font-semibold tracking-wide text-[var(--text-primary)] sm:text-3xl">
+            {gallery.headingAmharic}
           </h2>
         </LineReveal>
-        <p className="mt-2 font-sans text-[11px] tracking-[0.2em] text-[var(--text-muted)] uppercase">
-          Tap any photograph to view
+        <p className="mt-2 font-ethiopic text-xs text-[var(--text-muted)]">
+          {gallery.tapPrompt}
         </p>
       </div>
 
@@ -222,7 +219,7 @@ export function GallerySection() {
             <button
               type="button"
               onClick={() => setSelectedId(null)}
-              aria-label="Close photograph"
+              aria-label="ዝጋ"
               className="absolute top-5 right-5 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#E0B44C]/35 bg-[#161411]/80 text-[#F5F0E6] transition-colors hover:border-[#E0B44C]"
             >
               <X className="h-4 w-4" />
@@ -260,7 +257,7 @@ export function GallerySection() {
                 <button
                   type="button"
                   onClick={showPrev}
-                  aria-label="Previous photograph"
+                  aria-label="ቀዳሚ ፎቶ"
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E0B44C]/30 bg-[#161411]/80 text-[#E0B44C] transition-colors hover:border-[#E0B44C]"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -270,10 +267,7 @@ export function GallerySection() {
                   <p className="font-ethiopic text-base text-[#E0B44C]">
                     {activeItem.amharicCaption}
                   </p>
-                  <p className="font-editorial text-lg italic text-[#F5F0E6]">
-                    {activeItem.englishCaption}
-                  </p>
-                  <p className="mt-0.5 font-sans text-[10px] tracking-[0.22em] text-[#9C9283] uppercase">
+                  <p className="mt-1 font-ethiopic text-xs text-[#9C9283]">
                     {activeItem.location} • {selectedIndex + 1} /{" "}
                     {gallery.items.length}
                   </p>
@@ -282,7 +276,7 @@ export function GallerySection() {
                 <button
                   type="button"
                   onClick={showNext}
-                  aria-label="Next photograph"
+                  aria-label="ቀጣይ ፎቶ"
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E0B44C]/30 bg-[#161411]/80 text-[#E0B44C] transition-colors hover:border-[#E0B44C]"
                 >
                   <ChevronRight className="h-4 w-4" />

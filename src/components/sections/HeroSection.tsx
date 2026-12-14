@@ -16,7 +16,7 @@ export function HeroSection() {
 
   return (
     <section
-      aria-label="Opening Hero"
+      aria-label="መግቢያ"
       className="relative flex h-[100dvh] min-h-[640px] w-full flex-col justify-end overflow-hidden bg-[#0C0B09]"
     >
       {/* Full-bleed Ken Burns hero photograph */}
@@ -60,25 +60,19 @@ export function HeroSection() {
         </motion.div>
 
         <LineReveal delay={0.3} immediate>
-          <p className="font-ethiopic text-xs tracking-[0.18em] text-[#E0B44C] uppercase">
+          <p className="font-ethiopic text-xs tracking-[0.18em] text-[#E0B44C]">
             {hero.eyebrowAmharic}
           </p>
         </LineReveal>
 
         <LineReveal delay={0.45} immediate className="mt-2.5">
-          <h1 className="font-ethiopic text-[2.1rem] leading-[1.2] font-semibold tracking-tight text-[#FAF7F2] sm:text-[2.5rem]">
+          <h1 className="font-ethiopic text-[2.2rem] leading-[1.2] font-semibold tracking-tight text-[#FAF7F2] sm:text-[2.6rem]">
             {couple.amharicTitle}
           </h1>
         </LineReveal>
 
-        <LineReveal delay={0.6} immediate className="mt-1">
-          <p className="font-editorial text-2xl italic tracking-wide text-[#F5F0E6]/90 sm:text-3xl">
-            {couple.englishTitle}
-          </p>
-        </LineReveal>
-
-        <LineReveal delay={0.75} immediate className="mt-3">
-          <p className="font-sans text-[11px] font-medium tracking-[0.22em] text-[#F5F0E6]/75 uppercase">
+        <LineReveal delay={0.65} immediate className="mt-3">
+          <p className="font-ethiopic text-xs tracking-[0.16em] text-[#F5F0E6]/85">
             {hero.subtitle}
           </p>
         </LineReveal>
@@ -87,10 +81,10 @@ export function HeroSection() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.15, duration: 0.9 }}
+          transition={{ delay: 1.05, duration: 0.9 }}
           className="mt-7 flex flex-col items-center gap-2"
         >
-          <span className="font-ethiopic text-[10px] tracking-[0.16em] text-[#E0B44C]/85">
+          <span className="font-ethiopic text-[11px] tracking-[0.14em] text-[#E0B44C]/85">
             {hero.scrollPromptAmharic}
           </span>
           <div className="relative h-8 w-[1px] overflow-hidden bg-[#F5F0E6]/20">

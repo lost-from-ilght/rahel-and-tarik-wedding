@@ -10,18 +10,18 @@ export function DetailsSection() {
 
   return (
     <section
-      aria-label="The Wedding Day"
+      aria-label={details.headingAmharic}
       className="px-5 py-14 sm:px-8 sm:py-20"
     >
       <div className="mb-10 text-center">
         <LineReveal>
           <p className="font-ethiopic text-xs tracking-[0.2em] text-[var(--accent)]">
-            {details.sectionLabelAmharic} • {details.headingAmharic}
+            {details.sectionLabelAmharic}
           </p>
         </LineReveal>
-        <LineReveal delay={0.08} className="mt-1">
-          <h2 className="font-editorial text-3xl font-normal tracking-wide text-[var(--text-primary)] sm:text-4xl">
-            {details.headingEnglish}
+        <LineReveal delay={0.08} className="mt-1.5">
+          <h2 className="font-ethiopic text-2xl font-semibold tracking-wide text-[var(--text-primary)] sm:text-3xl">
+            {details.headingAmharic}
           </h2>
         </LineReveal>
       </div>
@@ -33,19 +33,16 @@ export function DetailsSection() {
         <TibebCornerFlourish position="bottom-right" />
 
         <div className="space-y-8">
-          {/* Date: Gregorian + Ethiopian Calendar */}
+          {/* Ethiopian Calendar Date */}
           <div className="flex flex-col items-center">
             <Calendar
               className="mb-2.5 h-4 w-4 text-[var(--accent)]"
               strokeWidth={1.5}
             />
-            <span className="font-sans text-[10px] font-medium tracking-[0.24em] text-[var(--text-muted)] uppercase">
-              Date
+            <span className="font-ethiopic text-xs tracking-[0.18em] text-[var(--text-muted)]">
+              {details.dateLabel}
             </span>
-            <p className="mt-1.5 font-editorial text-2xl font-medium text-[var(--text-primary)]">
-              {details.gregorianDate}
-            </p>
-            <p className="mt-1 font-ethiopic text-sm text-[var(--accent)]">
+            <p className="mt-1.5 font-ethiopic text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
               {details.ethiopianDate}
             </p>
           </div>
@@ -58,14 +55,14 @@ export function DetailsSection() {
               className="mb-2.5 h-4 w-4 text-[var(--accent)]"
               strokeWidth={1.5}
             />
-            <span className="font-sans text-[10px] font-medium tracking-[0.24em] text-[var(--text-muted)] uppercase">
-              Time
+            <span className="font-ethiopic text-xs tracking-[0.18em] text-[var(--text-muted)]">
+              {details.timeLabel}
             </span>
-            <p className="mt-1.5 font-sans text-sm font-medium text-[var(--text-primary)]">
+            <p className="mt-1.5 font-ethiopic text-lg font-medium text-[var(--text-primary)]">
               {details.time}
             </p>
-            <p className="mt-1 font-ethiopic text-xs text-[var(--text-muted)]">
-              {details.dressNoteAmharic} • {details.dressNoteEnglish}
+            <p className="mt-1.5 font-ethiopic text-xs text-[var(--text-muted)]">
+              {details.dressNoteAmharic}
             </p>
           </div>
 
@@ -77,26 +74,21 @@ export function DetailsSection() {
               className="mb-2.5 h-4 w-4 text-[var(--accent)]"
               strokeWidth={1.5}
             />
-            <span className="font-sans text-[10px] font-medium tracking-[0.24em] text-[var(--text-muted)] uppercase">
-              Location
+            <span className="font-ethiopic text-xs tracking-[0.18em] text-[var(--text-muted)]">
+              {details.locationLabel}
             </span>
-            <p className="mt-1.5 font-editorial text-2xl font-medium text-[var(--text-primary)]">
+            <p className="mt-1.5 font-ethiopic text-2xl font-semibold text-[var(--text-primary)]">
               {details.venueName}
             </p>
-            {details.venueAddress && (
-              <p className="mt-1 font-ethiopic text-sm text-[var(--accent)]">
-                {details.venueAddress}
-              </p>
-            )}
 
             {details.mapsUrl && (
               <a
                 href={details.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[var(--tibeb-border)] bg-[var(--bg-primary)]/70 px-5 py-2 font-sans text-[11px] font-medium tracking-[0.18em] text-[var(--accent)] uppercase transition-all duration-300 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#0C0B09]"
+                className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[var(--tibeb-border)] bg-[var(--bg-primary)]/70 px-5 py-2 font-ethiopic text-xs font-medium tracking-[0.12em] text-[var(--accent)] transition-all duration-300 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#0C0B09]"
               >
-                Open in Maps
+                {details.mapsLabel}
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             )}

@@ -9,7 +9,6 @@ export interface GalleryItem {
   src: string;
   alt: string;
   amharicCaption: string;
-  englishCaption: string;
   location: string;
   layout: GalleryLayoutVariant;
   aspect: "aspect-[4/5]" | "aspect-[3/4]" | "aspect-[4/3]";
@@ -18,192 +17,172 @@ export interface GalleryItem {
 
 export interface CoupleProfile {
   roleAmharic: string;
-  roleEnglish: string;
   nameAmharic: string;
-  nameEnglish: string;
-  bio?: string;
   image: string;
   imageAlt: string;
-  /** Useful when framing a couple portrait on one partner; set to "50% 20%" for solo portraits */
   objectPosition: string;
 }
 
 export interface WeddingConfig {
   couple: {
     amharicTitle: string;
-    englishTitle: string;
+    sectionTitleAmharic: string;
     monogramAmharic: string;
-    monogramLatin: string;
     profiles: [CoupleProfile, CoupleProfile];
   };
   hero: {
     eyebrowAmharic: string;
-    eyebrowEnglish: string;
     subtitle: string;
     image: string;
     imageAlt: string;
     scrollPromptAmharic: string;
-    scrollPromptEnglish: string;
   };
   blessing: {
     sectionLabelAmharic: string;
-    sectionLabelEnglish: string;
     amharicLines: string[];
-    englishLines: string[];
     attribution: string;
   };
   gallery: {
     sectionLabelAmharic: string;
-    sectionLabelEnglish: string;
     headingAmharic: string;
-    headingEnglish: string;
+    tapPrompt: string;
     items: GalleryItem[];
   };
   details: {
     sectionLabelAmharic: string;
-    sectionLabelEnglish: string;
     headingAmharic: string;
-    headingEnglish: string;
-    gregorianDate: string;
+    dateLabel: string;
     ethiopianDate: string;
+    timeLabel: string;
     time: string;
+    locationLabel: string;
     venueName: string;
-    venueAddress?: string;
     mapsUrl?: string;
+    mapsLabel: string;
     dressNoteAmharic: string;
-    dressNoteEnglish: string;
   };
   outro: {
     image: string;
     imageAlt: string;
     amharicThanks: string;
-    englishThanks: string;
+    amharicSubThanks: string;
     signature: string;
     backToTopLabel: string;
   };
+  sideMarginScrollLabel: string;
 }
 
 export const weddingConfig: WeddingConfig = {
   couple: {
     amharicTitle: "ራሄል እና ታሪክ",
-    englishTitle: "Rahel & Tarik",
+    sectionTitleAmharic: "ሙሽራዋ እና ሙሽራው",
     monogramAmharic: "ራ • ታ",
-    monogramLatin: "R & T",
     profiles: [
       {
-        roleAmharic: "ሙሽሪት",
-        roleEnglish: "The Bride",
+        roleAmharic: "ሙሽራዋ",
         nameAmharic: "ራሄል አየለ",
-        nameEnglish: "Rahel Ayele",
-        image: "/images/couple-modern-portrait.jpg",
-        imageAlt: "Portrait of Rahel Ayele in lace bridal gown and traditional headwrap",
-        objectPosition: "75% 18%",
+        image: "/images/bride-solo.jpg",
+        imageAlt: "ራሄል አየለ",
+        objectPosition: "50% 18%",
       },
       {
         roleAmharic: "ሙሽራው",
-        roleEnglish: "The Groom",
         nameAmharic: "ታሪክ ባበይ",
-        nameEnglish: "Tarik Babey",
-        image: "/images/groom-portrait.jpg",
-        imageAlt: "Portrait of Tarik Babey in tailored black tuxedo",
-        objectPosition: "38% 22%",
+        image: "/images/groom-solo.jpg",
+        imageAlt: "ታሪክ ባበይ",
+        objectPosition: "50% 18%",
       },
     ],
   },
   hero: {
     eyebrowAmharic: "መልካም ጋብቻ • ሰርጋችን",
-    eyebrowEnglish: "Together in Covenant",
-    subtitle: "Jidha • Thursday, January 14, 2027",
+    subtitle: "ጅዳ • ሀሙስ ጥር 6 ቀን 2019 ዓ.ም",
     image: "/images/hero-kabba.jpg",
-    imageAlt:
-      "Tarik and Rahel in traditional Ethiopian Kabba and Habesha Kemis sharing a quiet moment",
+    imageAlt: "ራሄል እና ታሪክ በባህላዊ የኢትዮጵያ ካባና ቀሚስ",
     scrollPromptAmharic: "ወደ ታች ይሸብልሉ",
-    scrollPromptEnglish: "Scroll to begin",
   },
   blessing: {
     sectionLabelAmharic: "በረከት",
-    sectionLabelEnglish: "A Blessing",
     amharicLines: [
       "«ሁለቱም አንድ ሥጋ ይሆናሉ»",
       "በሚመጣው የሰርጋችን ቀን በደስታችን",
-      "ተካፋይ እንድትሆኑ በአክብሮት እንጋብዛለን፤"
+      "ተካፋይ እንድትሆኑ በአክብሮት እንጋብዛለን፤",
+      "ፍቅራችንም በጸጋና በሰላም ይባረክ።",
     ],
-    englishLines: [
-      "“And the two shall become one.”",
-      "As we look ahead to the day we unite in covenant,",
-      "we warmly invite you to join us in prayer, joy, and celebration.",
-    ],
-    attribution: "እንኳን በሰላም አደረሰን • With Love & Anticipation",
+    attribution: "እንኳን በሰላም አደረሰን • በፍቅርና በናፍቆት",
   },
   gallery: {
     sectionLabelAmharic: "የፍቅር ጉዞ",
-    sectionLabelEnglish: "The Journey",
     headingAmharic: "የፍቅር ትዝታዎች",
-    headingEnglish: "Moments & Heritage",
+    tapPrompt: "ፎቶውን ለማየት ይንኩ",
     items: [
+      {
+        id: "moment-bouquet-portrait",
+        src: "/images/couple-bouquet-portrait.jpg",
+        alt: "ራሄል እና ታሪክ ነጭ ጽጌረዳ ይዘው",
+        amharicCaption: "የፍቅር ጅማሬ",
+        location: "የጥምረት ፎቶ",
+        layout: "full",
+        aspect: "aspect-[4/5]",
+        objectPosition: "50% 18%",
+      },
       {
         id: "moment-kabba-portrait",
         src: "/images/couple-kabba-portrait.jpg",
-        alt: "Rahel and Tarik in traditional gold-embroidered Kabba and Habesha Kemis",
+        alt: "ራሄል እና ታሪክ በወርቅ ጥበብ ካባና ቀሚስ",
         amharicCaption: "በባህልና በክብር",
-        englishCaption: "Woven in Gold & Heritage",
-        location: "Traditional Kabba Portrait",
-        layout: "full",
-        aspect: "aspect-[4/5]",
+        location: "ባህላዊ ካባ",
+        layout: "stagger-left",
+        aspect: "aspect-[3/4]",
         objectPosition: "50% 20%",
       },
       {
         id: "moment-modern-portrait",
         src: "/images/couple-modern-portrait.jpg",
-        alt: "Rahel and Tarik in classic white gown and dark tailored suit",
+        alt: "ራሄል እና ታሪክ በነጭ የሰርግ ልብስ",
         amharicCaption: "ጸጥታ የሰፈነበት ፍቅር",
-        englishCaption: "Stillness Before Forever",
-        location: "Editorial Studio",
-        layout: "stagger-left",
+        location: "የሰርግ ስቱዲዮ",
+        layout: "stagger-right",
         aspect: "aspect-[3/4]",
         objectPosition: "50% 18%",
       },
       {
         id: "moment-kabba-candid",
         src: "/images/couple-kabba-candid.jpg",
-        alt: "Candid smiling mirror portrait in traditional Habesha wedding attire",
+        alt: "ራሄል እና ታሪክ በፈገግታ",
         amharicCaption: "የደስታ ፈገግታ",
-        englishCaption: "Unscripted Joy",
-        location: "Behind the Scenes",
-        layout: "stagger-right",
-        aspect: "aspect-[3/4]",
+        location: "የደስታ ጊዜ",
+        layout: "cinema",
+        aspect: "aspect-[4/5]",
         objectPosition: "50% 22%",
       },
       {
         id: "moment-outro-kiss",
         src: "/images/outro-modern-kiss.jpg",
-        alt: "Tarik kissing Rahel's forehead in white wedding attire",
+        alt: "ራሄል እና ታሪክ በቃል ኪዳን",
         amharicCaption: "ቃል ኪዳን",
-        englishCaption: "A Quiet Promise",
-        location: "Bridal Suite",
-        layout: "cinema",
+        location: "የፍቅር ቃል",
+        layout: "stagger-left",
         aspect: "aspect-[4/5]",
         objectPosition: "50% 20%",
       },
       {
         id: "moment-modern-candid",
         src: "/images/couple-modern-candid.jpg",
-        alt: "Smiling mirror selfie in white wedding gown and tuxedo",
+        alt: "ራሄል እና ታሪክ አብረው",
         amharicCaption: "ለዘላለም አብረን",
-        englishCaption: "Always Side by Side",
-        location: "Celebration Morning",
-        layout: "stagger-left",
+        location: "የሰርግ ጠዋት",
+        layout: "stagger-right",
         aspect: "aspect-[4/5]",
         objectPosition: "50% 20%",
       },
       {
         id: "moment-hero-kabba",
         src: "/images/hero-kabba.jpg",
-        alt: "Intimate profile portrait in traditional Ethiopian Kabba and Kemis",
+        alt: "ራሄል እና ታሪክ በባህላዊ ልብስ",
         amharicCaption: "የልብ ሰላም",
-        englishCaption: "Peace in Your Presence",
-        location: "Ceremonial Portraits",
-        layout: "stagger-right",
+        location: "የክብር ፎቶ",
+        layout: "full",
         aspect: "aspect-[4/5]",
         objectPosition: "50% 20%",
       },
@@ -211,23 +190,23 @@ export const weddingConfig: WeddingConfig = {
   },
   details: {
     sectionLabelAmharic: "የሰርጉ ቀን",
-    sectionLabelEnglish: "The Wedding Day",
     headingAmharic: "ሰርጋችን",
-    headingEnglish: "Essential Details",
-    gregorianDate: "Thursday, January 14, 2027",
+    dateLabel: "ቀን",
     ethiopianDate: "ሀሙስ ጥር 6 ቀን 2019 ዓ.ም",
-    time: "ለሊት ስድስት ሰዓት (12:00 AM)",
-    venueName: "Jidha",
-    venueAddress: "ጅዳ",
+    timeLabel: "ሰዓት",
+    time: "ለሊት ስድስት ሰዓት",
+    locationLabel: "ቦታ",
+    venueName: "ጅዳ",
+    mapsLabel: "በካርታ ይመልከቱ",
     dressNoteAmharic: "የባህል ወይም የክብር ልብስ",
-    dressNoteEnglish: "Habesha Traditional or Formal Attire",
   },
   outro: {
     image: "/images/outro-modern-kiss.jpg",
-    imageAlt: "Rahel and Tarik sharing a tender forehead kiss",
+    imageAlt: "ራሄል እና ታሪክ",
     amharicThanks: "ከልብ እናመሰግናለን",
-    englishThanks: "With all our hearts, thank you.",
-    signature: "ራሄል እና ታሪክ • Rahel & Tarik",
-    backToTopLabel: "Back to Top",
+    amharicSubThanks: "በጸሎታችሁና በደስታችን አብራችሁን ስለምትሆኑ እናመሰግናለን",
+    signature: "ራሄል እና ታሪክ",
+    backToTopLabel: "ወደ ላይ ተመለስ",
   },
+  sideMarginScrollLabel: "ይሸብልሉ",
 };

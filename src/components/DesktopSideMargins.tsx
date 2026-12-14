@@ -44,9 +44,6 @@ export function DesktopSideMargins() {
         <p className="font-ethiopic text-sm tracking-[0.22em] text-[var(--accent)] [writing-mode:vertical-rl]">
           {weddingConfig.couple.monogramAmharic}
         </p>
-        <span className="font-editorial text-xs italic tracking-widest text-[var(--text-muted)]">
-          {weddingConfig.couple.monogramLatin}
-        </span>
         <span className="h-10 w-[1px] bg-[var(--tibeb-border)]" />
       </aside>
 
@@ -61,8 +58,8 @@ export function DesktopSideMargins() {
             className="h-full w-full origin-top bg-[var(--accent)]"
           />
         </div>
-        <span className="font-sans text-[9px] font-medium tracking-[0.26em] text-[var(--text-muted)] uppercase [writing-mode:vertical-rl]">
-          Scroll
+        <span className="font-ethiopic text-[10px] tracking-[0.18em] text-[var(--text-muted)] [writing-mode:vertical-rl]">
+          {weddingConfig.sideMarginScrollLabel}
         </span>
       </aside>
     </>
